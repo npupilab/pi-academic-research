@@ -29,13 +29,13 @@ There are no required Pi orchestration or web-search dependencies. When a capabi
 Load the package temporarily from GitHub for the current Pi run:
 
 ```bash
-pi -e git:gitee.com/pi-lab/pi-academic-research
+pi -e git:github.com/npupilab/pi-academic-research
 ```
 
 To try a local checkout instead, clone the repository first:
 
 ```bash
-git clone https://gitee.com/pi-lab/pi-academic-research.git
+git clone https://github.com/npupilab/pi-academic-research.git
 cd academic-research-skills
 pi -e ./pi
 ```
@@ -70,19 +70,19 @@ For automatic ARS skill selection from subsequent natural-language prompts, expl
 Pi can install the canonical repository directly because the root `package.json` points to this wrapper and the original ARS resources:
 
 ```bash
-pi install git:gitee.com/pi-lab/pi-academic-research
+pi install git:github.com/npupilab/pi-academic-research
 ```
 
 Pin a branch, tag, or commit that contains the Pi wrapper when needed:
 
 ```bash
-pi install git:gitee.com/pi-lab/pi-academic-research@REF
+pi install git:github.com/npupilab/pi-academic-research@REF
 ```
 
 Update installed Git packages with `pi update --extensions`. Remove this package with:
 
 ```bash
-pi remove git:gitee.com/pi-lab/pi-academic-research
+pi remove git:github.com/npupilab/pi-academic-research
 ```
 
 ## Install from this checkout

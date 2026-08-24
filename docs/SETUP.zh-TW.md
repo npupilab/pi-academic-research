@@ -259,7 +259,7 @@ Claude 會在 `<install-root>/<skill-name>/SKILL.md` 尋找 skills。這個 repo
 如果你用的是 Claude Code CLI、VS Code extension 或 JetBrains extension，可以一行指令安裝 ARS：
 
 ```text
-/plugin marketplace add https://gitee.com/pi-lab/pi-academic-research.git
+/plugin marketplace add npupilab/pi-academic-research
 /plugin install pi-academic-research
 ```
 
@@ -283,7 +283,7 @@ Claude 會在 `<install-root>/<skill-name>/SKILL.md` 尋找 skills。這個 repo
 先將 repo clone 到穩定的本機路徑，再把每個 skill 資料夾複製到專案的 `.claude/skills/` 目錄：
 
 ```bash
-git clone https://gitee.com/pi-lab/pi-academic-research.git ~/academic-research-skills
+git clone https://github.com/npupilab/pi-academic-research.git ~/academic-research-skills
 
 cd /path/to/your/project
 mkdir -p .claude/skills
@@ -307,7 +307,7 @@ cp -R ~/academic-research-skills/academic-pipeline .claude/skills/academic-pipel
 > **全域 Claude Code 安裝：** 若希望所有 Claude Code 專案都能使用這些 skills，請改安裝四個資料夾到 `~/.claude/skills/`：
 >
 > ```bash
-> git clone https://gitee.com/pi-lab/pi-academic-research.git ~/academic-research-skills
+> git clone https://github.com/npupilab/pi-academic-research.git ~/academic-research-skills
 >
 > mkdir -p ~/.claude/skills
 > cp -R ~/academic-research-skills/deep-research ~/.claude/skills/deep-research
@@ -321,7 +321,7 @@ cp -R ~/academic-research-skills/academic-pipeline .claude/skills/academic-pipel
 當你想直接在 ARS repository 內工作時，請用此方式。
 
 ```bash
-git clone https://gitee.com/pi-lab/pi-academic-research.git
+git clone https://github.com/npupilab/pi-academic-research.git
 cd academic-research-skills
 claude
 ```
@@ -329,7 +329,7 @@ claude
 <details>
 <summary><strong>沒有安裝 Git？</strong>改下載 ZIP</summary>
 
-1. 前往 <https://gitee.com/pi-lab/pi-academic-research>
+1. 前往 <https://github.com/npupilab/pi-academic-research>
 2. 點擊綠色 **Code** 按鈕 → **Download ZIP**
 3. 解壓縮 ZIP 到你想要的位置
 4. 方法一：將解壓後的四個 skill 資料夾（`deep-research`、`academic-paper`、`academic-paper-reviewer`、`academic-pipeline`）複製到你專案內的 `.claude/skills/`
@@ -357,7 +357,7 @@ claude
 clone repo 後，把四個 skill 資料夾各自打包成 zip，讓每個 zip 的頂層都是它自己的 `SKILL.md`（不要多包一層資料夾）。`-x "*.DS_Store"` 用來排除 macOS metadata。
 
 ```bash
-git clone https://gitee.com/pi-lab/pi-academic-research.git
+git clone https://github.com/npupilab/pi-academic-research.git
 cd academic-research-skills
 
 for s in deep-research academic-paper academic-paper-reviewer academic-pipeline; do
@@ -412,7 +412,7 @@ claude.ai Projects 會把內容當成靜態知識提供給 Claude 檢索與引�
 
 1. 登入 [claude.ai](https://claude.ai)。
 2. 建立新 Project：**Projects** → **Create Project**。
-3. 從 GitHub 匯入：在 Project 中，點擊 **Files** → **+** → **GitHub** → 選擇 `pi-lab/pi-academic-research`。此匯入路徑依賴 GitHub API，僅在存在 GitHub 鏡像時可用。
+3. 從 GitHub 匯入：在 Project 中，點擊 **Files** → **+** → **GitHub** → 選擇 `npupilab/pi-academic-research`。
 4. 選取以下資料夾與檔案。
 
    | 選取 | 目錄 / 檔案 | 原因 |
@@ -449,7 +449,7 @@ Anthropic 目前的 [Project file limits](https://support.claude.com/en/articles
 如果你看完上述限制後仍想試方法 4a，每個 zip 都必須把 skill 資料夾放在最上層，所以 zip 內容應包含 `<skill-name>/SKILL.md`，而不是 `<skill-name>/<skill-name>/SKILL.md`（多包一層會把 discovery 檔案藏到下一層）。下面的 `zip -r` 指令會產出正確的 zip 結構：
 
 ```bash
-git clone https://gitee.com/pi-lab/pi-academic-research.git
+git clone https://github.com/npupilab/pi-academic-research.git
 cd academic-research-skills
 
 zip -r deep-research.zip deep-research
@@ -482,7 +482,7 @@ zip -r academic-pipeline.zip academic-pipeline
 Claude Science 可直接從 GitHub 匯入四個 ARS skill：
 
 1. 開啟 **Customize → Capabilities → Skills → Import from GitHub**。
-2. 貼上 `https://gitee.com/pi-lab/pi-academic-research`，按 **Preview**。此匯入路徑依賴 GitHub API，僅在存在 GitHub 鏡像時可用。
+2. 貼上 `https://github.com/npupilab/pi-academic-research`，按 **Preview**。
 3. 四個 skill（`academic-paper`、`academic-paper-reviewer`、`academic-pipeline`、`deep-research`）全部出現——按 **Import 4 skills**。
 
 **注意事項：**

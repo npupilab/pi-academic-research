@@ -1,6 +1,6 @@
 # Academic Research Skills for Claude Code
 
-[![Version](https://img.shields.io/badge/version-v3.21.0-blue)](https://gitee.com/pi-lab/pi-academic-research/releases/tag/v3.21.0)
+[![Version](https://img.shields.io/badge/version-v3.21.0-blue)](https://github.com/npupilab/pi-academic-research/releases/tag/v3.21.0)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20696614-blue)](https://doi.org/10.5281/zenodo.20696614)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc/4.0/)
 [![Sponsor](https://img.shields.io/badge/sponsor-Buy%20Me%20a%20Coffee-orange?logo=buy-me-a-coffee)](https://buymeacoffee.com/crucify020v)
@@ -12,7 +12,7 @@ A comprehensive suite of Claude Code skills for academic research, covering the 
 **Install in 30 seconds** (Claude Code CLI / VS Code / JetBrains, v3.7.0+):
 
 ```text
-/plugin marketplace add https://gitee.com/pi-lab/pi-academic-research.git
+/plugin marketplace add npupilab/pi-academic-research
 /plugin install pi-academic-research
 ```
 
@@ -58,7 +58,7 @@ The architecture doc supersedes the sprawling pipeline description that used to 
 **Plugin install (v3.7.0+, recommended):**
 
 ```text
-/plugin marketplace add https://gitee.com/pi-lab/pi-academic-research.git
+/plugin marketplace add npupilab/pi-academic-research
 /plugin install pi-academic-research
 ```
 
@@ -70,11 +70,20 @@ The architecture doc supersedes the sprawling pipeline description that used to 
 
 **👉 [docs/RISK_REGISTER.md](docs/RISK_REGISTER.md)** — the standing risks the suite knows about, which existing controls address each one, the evidence status behind those controls, and what remains open.
 
-**Using Claude Science?** The four skills import directly: **Skills → Import from GitHub**, paste `https://gitee.com/pi-lab/pi-academic-research`, **Preview**, then **Import 4 skills** (requires v3.14.0+ of this repo — the importer reads the explicit skill paths in the marketplace manifest). This import path relies on the GitHub API and only works while a GitHub mirror exists. Imports are point-in-time snapshots: re-import after ARS updates. Imported skills carry the ARS methodology (research / writing / review protocols); Claude Code-specific machinery — slash commands, hooks, subagent orchestration — does not transfer. See [docs/SETUP.md](docs/SETUP.md) Method 5 for details.
+**Using Claude Science?** The four skills import directly: **Skills → Import from GitHub**, paste `https://github.com/npupilab/pi-academic-research`, **Preview**, then **Import 4 skills** (requires v3.14.0+ of this repo — the importer reads the explicit skill paths in the marketplace manifest). Imports are point-in-time snapshots: re-import after ARS updates. Imported skills carry the ARS methodology (research / writing / review protocols); Claude Code-specific machinery — slash commands, hooks, subagent orchestration — does not transfer. See [docs/SETUP.md](docs/SETUP.md) Method 5 for details.
 
-**Using Pi?** Install the in-tree, community-maintained wrapper with `pi install git:gitee.com/pi-lab/pi-academic-research`. It keeps the original ARS content authoritative and documents Pi-specific orchestration and hook limitations. See [`pi/README.md`](pi/README.md).
+**Using Pi?** Install the in-tree, community-maintained wrapper with `pi install git:github.com/npupilab/pi-academic-research`. It keeps the original ARS content authoritative and documents Pi-specific orchestration and hook limitations. See [`pi/README.md`](pi/README.md).
 
 **Using Codex CLI?** Install the sibling distribution instead: [`Imbad0202/academic-research-skills-codex`](https://github.com/Imbad0202/academic-research-skills-codex) — same workflow content, Codex-native packaging as a single `$academic-research-suite` skill with `ars-*` aliases.
+
+**Using Kimi Code?** This repo ships a `kimi.plugin.json` manifest, so the suite installs as a Kimi Code plugin in one line:
+
+```text
+/plugins install https://github.com/npupilab/pi-academic-research
+/reload
+```
+
+This gives you the 4 skills, the 16 slash commands (namespaced `/pi-academic-research:ars-<mode>`; the bare `/ars-<mode>` alias works when unclaimed), and the 3 subagents. Installs are managed copies: re-run `/plugins install` when an update is available. The Claude Code-only machinery — the SessionStart announce hook and the PreToolUse write-scope guard — is not wired into the Kimi manifest.
 
 **Third-party platforms and integrations** that wrap or host ARS are listed in [THIRD_PARTY.md](THIRD_PARTY.md) — community-submitted and not reviewed or endorsed by the maintainer.
 
@@ -329,7 +338,7 @@ This work is licensed under [CC-BY-NC 4.0](https://creativecommons.org/licenses/
 **Attribution format:**
 ```
 Based on Academic Research Skills by Cheng-I Wu
-https://gitee.com/pi-lab/pi-academic-research
+https://github.com/npupilab/pi-academic-research
 ```
 
 ---
@@ -473,7 +482,7 @@ https://gitee.com/pi-lab/pi-academic-research
 
 ### v3.7.0 (2026-05-05) — Claude Code Plugin Packaging
 
-> Plugin packaging upgrade: ARS now installs in one line on Claude Code CLI / VS Code / JetBrains via `/plugin marketplace add https://gitee.com/pi-lab/pi-academic-research.git` + `/plugin install pi-academic-research`. The traditional `git clone + symlink to ~/.claude/skills/` flow continues to work — both tracks are first-class.
+> Plugin packaging upgrade: ARS now installs in one line on Claude Code CLI / VS Code / JetBrains via `/plugin marketplace add npupilab/pi-academic-research` + `/plugin install pi-academic-research`. The traditional `git clone + symlink to ~/.claude/skills/` flow continues to work — both tracks are first-class.
 
 - **Plugin manifest + marketplace metadata** (Phase 1, PR #68). `.claude-plugin/plugin.json` declares the suite (4 skills auto-discovered from `skills/` directory via relative symlinks). `.claude-plugin/marketplace.json` registers the plugin so a single GitHub-hosted endpoint serves both the marketplace listing and the plugin source. README + `README.zh-TW.md` + `docs/SETUP.md` carry dual-track install instructions.
 - **10 slash commands** at `commands/ars-*.md` (Phase 2.1, PR #69) mapping `MODE_REGISTRY.md` entries to `/ars-<mode>` triggers. Model routing is pinned in each command's frontmatter — `opus` for `full` and `revision-coach` (architectural / review-interpretation depth), `sonnet` for the other 8. No Haiku per project policy.
