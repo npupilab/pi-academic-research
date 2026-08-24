@@ -265,17 +265,17 @@ check the per-channel map: [CONTROL_AVAILABILITY.md](CONTROL_AVAILABILITY.md).
 If you use Claude Code CLI, VS Code extension, or JetBrains extension, install ARS as a plugin:
 
 ```text
-/plugin marketplace add Imbad0202/academic-research-skills
-/plugin install academic-research-skills
+/plugin marketplace add https://gitee.com/pi-lab/pi-academic-research.git
+/plugin install pi-academic-research
 ```
 
 The four skills (`deep-research`, `academic-paper`, `academic-paper-reviewer`, `academic-pipeline`) are auto-discovered from the plugin's `skills/` directory.
 
-**Slash command forms (#633).** Plugin installs namespace commands as `/academic-research-skills:ars-<mode>` — that form is canonical. Every command also declares an explicit frontmatter `name`, so on Claude Code v2.1.216 or later the bare `/ars-<mode>` alias works too whenever no other command claims that name; the bare form is what the session-start announce lists. On Claude Code older than v2.1.216, the frontmatter `name` replaces the whole command name, so commands appear only in their bare `/ars-<mode>` form (still invocable; the namespaced form loses autocomplete).
+**Slash command forms (#633).** Plugin installs namespace commands as `/pi-academic-research:ars-<mode>` — that form is canonical. Every command also declares an explicit frontmatter `name`, so on Claude Code v2.1.216 or later the bare `/ars-<mode>` alias works too whenever no other command claims that name; the bare form is what the session-start announce lists. On Claude Code older than v2.1.216, the frontmatter `name` replaces the whole command name, so commands appear only in their bare `/ars-<mode>` form (still invocable; the namespaced form loses autocomplete).
 
-**Strongly recommended: open auto-update.** Open the `/plugin` UI, find `academic-research-skills`, and toggle auto-update on. ARS releases roughly every 1–2 weeks; auto-update keeps you in sync without manual refreshes. To refresh manually: `/plugin update academic-research-skills`. (`/plugin marketplace update academic-research-skills` only refreshes the marketplace source list, not the installed plugin itself.)
+**Strongly recommended: open auto-update.** Open the `/plugin` UI, find `pi-academic-research`, and toggle auto-update on. ARS releases roughly every 1–2 weeks; auto-update keeps you in sync without manual refreshes. To refresh manually: `/plugin update pi-academic-research`. (`/plugin marketplace update pi-academic-research` only refreshes the marketplace source list, not the installed plugin itself.)
 
-**Built-in update reminder.** The plugin also nudges you on its own: at session start it compares your installed version against `main` (at most one network request per day, 3-second ceiling, silent on any failure) and, when you are behind, prepends one line to the session-start announce pointing at `/plugin update academic-research-skills`. Set `ARS_UPDATE_CHECK=0` to disable the check entirely. Privacy: the check performs a single HTTPS GET of this repository's public `.claude-plugin/plugin.json` and transmits no user data.
+**Built-in update reminder.** The plugin also nudges you on its own: at session start it compares your installed version against `main` (at most one network request per day, 3-second ceiling, silent on any failure) and, when you are behind, prepends one line to the session-start announce pointing at `/plugin update pi-academic-research`. Set `ARS_UPDATE_CHECK=0` to disable the check entirely. Privacy: the check performs a single HTTPS GET of this repository's public `.claude-plugin/plugin.json` and transmits no user data.
 
 **Plugin platform scope:**
 - ✅ Claude Code CLI / VS Code extension / JetBrains extension — full support
@@ -289,7 +289,7 @@ Use this when you want ARS available inside an existing Claude Code project.
 Clone the repo to a stable local path, then copy each skill folder into your project's `.claude/skills/` directory:
 
 ```bash
-git clone https://github.com/Imbad0202/academic-research-skills.git ~/academic-research-skills
+git clone https://gitee.com/pi-lab/pi-academic-research.git ~/academic-research-skills
 
 cd /path/to/your/project
 mkdir -p .claude/skills
@@ -313,7 +313,7 @@ Then copy the `.claude/CLAUDE.md` content into your project's `.claude/CLAUDE.md
 > **Global Claude Code installation:** To make these skills available across your Claude Code projects, install the four folders to `~/.claude/skills/` instead:
 >
 > ```bash
-> git clone https://github.com/Imbad0202/academic-research-skills.git ~/academic-research-skills
+> git clone https://gitee.com/pi-lab/pi-academic-research.git ~/academic-research-skills
 >
 > mkdir -p ~/.claude/skills
 > cp -R ~/academic-research-skills/deep-research ~/.claude/skills/deep-research
@@ -327,7 +327,7 @@ Then copy the `.claude/CLAUDE.md` content into your project's `.claude/CLAUDE.md
 Use this when you want to work directly inside the ARS repository.
 
 ```bash
-git clone https://github.com/Imbad0202/academic-research-skills.git
+git clone https://gitee.com/pi-lab/pi-academic-research.git
 cd academic-research-skills
 claude
 ```
@@ -335,7 +335,7 @@ claude
 <details>
 <summary><strong>No Git?</strong> Download as ZIP instead</summary>
 
-1. Go to <https://github.com/Imbad0202/academic-research-skills>
+1. Go to <https://gitee.com/pi-lab/pi-academic-research>
 2. Click the green **Code** button → **Download ZIP**
 3. Extract the ZIP to your desired location
 4. For Method 1: copy the four extracted skill folders (`deep-research`, `academic-paper`, `academic-paper-reviewer`, `academic-pipeline`) into `.claude/skills/` inside your project
@@ -363,7 +363,7 @@ Use this when you want the four ARS skills available in [Claude Cowork](https://
 Clone the repo, then zip each of the four skill folders individually so that each zip has its own `SKILL.md` at the top level (not nested under an extra folder). The `-x "*.DS_Store"` flag keeps macOS metadata out of the archive.
 
 ```bash
-git clone https://github.com/Imbad0202/academic-research-skills.git
+git clone https://gitee.com/pi-lab/pi-academic-research.git
 cd academic-research-skills
 
 for s in deep-research academic-paper academic-paper-reviewer academic-pipeline; do
@@ -418,7 +418,7 @@ Use this when you want claude.ai to have access to the repo content — includin
 
 1. Sign in to [claude.ai](https://claude.ai).
 2. Create a new Project: **Projects** → **Create Project**.
-3. Import from GitHub: in the Project, click **Files** → **+** → **GitHub** → select `Imbad0202/academic-research-skills`.
+3. Import from GitHub: in the Project, click **Files** → **+** → **GitHub** → select `pi-lab/pi-academic-research`. This import path relies on the GitHub API and only works while a GitHub mirror exists.
 4. Select the folders/files below.
 
    | Select | Directory / file | Why |
@@ -455,7 +455,7 @@ Method 4a is claude.ai's standard Custom Skill install path: zip each skill fold
 If you still want to try Method 4a despite the limitations above, zip each skill folder so the archive's top-level entry is `<skill-name>/SKILL.md` (not `<skill-name>/<skill-name>/SKILL.md` — that nesting buries the discovery file one level too deep). The `zip -r` commands below produce that shape correctly:
 
 ```bash
-git clone https://github.com/Imbad0202/academic-research-skills.git
+git clone https://gitee.com/pi-lab/pi-academic-research.git
 cd academic-research-skills
 
 zip -r deep-research.zip deep-research
@@ -488,7 +488,7 @@ The upload UI will reject each zip with a description-too-long error because eve
 Claude Science imports the four ARS skills straight from GitHub:
 
 1. Open **Customize → Capabilities → Skills → Import from GitHub**.
-2. Paste `https://github.com/Imbad0202/academic-research-skills` and click **Preview**.
+2. Paste `https://gitee.com/pi-lab/pi-academic-research` and click **Preview**. This import path relies on the GitHub API and only works while a GitHub mirror exists.
 3. All four skills (`academic-paper`, `academic-paper-reviewer`, `academic-pipeline`, `deep-research`) appear — click **Import 4 skills**.
 
 **Notes:**

@@ -2,7 +2,7 @@
 equal to its filename stem (#633).
 
 Since Claude Code v2.1.216, a plugin command's frontmatter `name` keeps the
-namespaced form (`/academic-research-skills:ars-<mode>`) canonical while also
+namespaced form (`/pi-academic-research:ars-<mode>`) canonical while also
 exposing the bare alias (`/ars-<mode>`) when no other command claims it. The
 SessionStart announce script already advertises the bare form, so this lint
 pins the invariant that makes that advertisement true on plugin installs:

@@ -1,0 +1,34 @@
+{
+  "name": "pi-academic-research",
+  "version": "3.21.0",
+  "description": "Contract-audited academic research pipeline for Kimi Code: research → write → review → revise → finalize. 4 skills (academic-paper, academic-paper-reviewer, academic-pipeline, deep-research), 27 modes, 16 slash commands, 3 subagents.",
+  "interface": {
+    "displayName": "PI Academic Research",
+    "shortDescription": "Academic research → write → review → revise pipeline with deterministic integrity checks"
+  },
+  "author": {
+    "name": "Cheng-I Wu",
+    "url": "https://github.com/Imbad0202"
+  },
+  "homepage": "https://gitee.com/pi-lab/pi-academic-research",
+  "license": "CC-BY-NC-4.0",
+  "keywords": [
+    "academic",
+    "research",
+    "writing",
+    "review",
+    "deep-research",
+    "literature-review",
+    "systematic-review",
+    "peer-review",
+    "scholarly-publishing"
+  ],
+  "skills": [
+    "./academic-paper",
+    "./academic-paper-reviewer",
+    "./academic-pipeline",
+    "./deep-research"
+  ],
+  "commands": "./commands",
+  "agents": "./agents"
+}

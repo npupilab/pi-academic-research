@@ -259,17 +259,17 @@ Claude 會在 `<install-root>/<skill-name>/SKILL.md` 尋找 skills。這個 repo
 如果你用的是 Claude Code CLI、VS Code extension 或 JetBrains extension，可以一行指令安裝 ARS：
 
 ```text
-/plugin marketplace add Imbad0202/academic-research-skills
-/plugin install academic-research-skills
+/plugin marketplace add https://gitee.com/pi-lab/pi-academic-research.git
+/plugin install pi-academic-research
 ```
 
 四個 skill（`deep-research`、`academic-paper`、`academic-paper-reviewer`、`academic-pipeline`）會從 plugin 的 `skills/` 目錄自動載入。
 
-**斜線命令的兩種形式（#633）。** Plugin 安裝下命令會帶命名空間：`/academic-research-skills:ars-<mode>`，這是正式形式。每個命令同時宣告了明確的 frontmatter `name`，所以在 Claude Code v2.1.216 以上，只要沒有其他命令撞名，短形式 `/ars-<mode>` 也可以直接用；session 開場宣告列的就是短形式。在 v2.1.216 之前的版本，frontmatter `name` 會取代整個命令名，命令只會以短形式 `/ars-<mode>` 出現（仍可正常呼叫，但命名空間形式失去自動完成）。
+**斜線命令的兩種形式（#633）。** Plugin 安裝下命令會帶命名空間：`/pi-academic-research:ars-<mode>`，這是正式形式。每個命令同時宣告了明確的 frontmatter `name`，所以在 Claude Code v2.1.216 以上，只要沒有其他命令撞名，短形式 `/ars-<mode>` 也可以直接用；session 開場宣告列的就是短形式。在 v2.1.216 之前的版本，frontmatter `name` 會取代整個命令名，命令只會以短形式 `/ars-<mode>` 出現（仍可正常呼叫，但命名空間形式失去自動完成）。
 
-**強烈建議開啟 auto-update。** 進 `/plugin` UI 找到 `academic-research-skills`，把 auto-update 開起來。ARS 大約 1–2 週發新版，開了之後會自動同步。手動更新已安裝的 plugin：`/plugin update academic-research-skills`。（`/plugin marketplace update academic-research-skills` 只重新拉 marketplace 來源，不會更新已裝 plugin。）
+**強烈建議開啟 auto-update。** 進 `/plugin` UI 找到 `pi-academic-research`，把 auto-update 開起來。ARS 大約 1–2 週發新版，開了之後會自動同步。手動更新已安裝的 plugin：`/plugin update pi-academic-research`。（`/plugin marketplace update pi-academic-research` 只重新拉 marketplace 來源，不會更新已裝 plugin。）
 
-**內建更新提醒。** Plugin 也會自己提醒你：session 啟動時比對已安裝版本與 `main` 上的最新版本（每天最多查一次網路、3 秒上限、任何失敗都靜默），落後時在開場訊息前加一行提醒，指向 `/plugin update academic-research-skills`。設 `ARS_UPDATE_CHECK=0` 可完全關閉。隱私：檢查只對本 repo 公開的 `.claude-plugin/plugin.json` 發一次 HTTPS GET，不傳送任何使用者資料。
+**內建更新提醒。** Plugin 也會自己提醒你：session 啟動時比對已安裝版本與 `main` 上的最新版本（每天最多查一次網路、3 秒上限、任何失敗都靜默），落後時在開場訊息前加一行提醒，指向 `/plugin update pi-academic-research`。設 `ARS_UPDATE_CHECK=0` 可完全關閉。隱私：檢查只對本 repo 公開的 `.claude-plugin/plugin.json` 發一次 HTTPS GET，不傳送任何使用者資料。
 
 **Plugin 平台支援範圍：**
 - ✅ Claude Code CLI / VS Code extension / JetBrains extension — 完整支援
@@ -283,7 +283,7 @@ Claude 會在 `<install-root>/<skill-name>/SKILL.md` 尋找 skills。這個 repo
 先將 repo clone 到穩定的本機路徑，再把每個 skill 資料夾複製到專案的 `.claude/skills/` 目錄：
 
 ```bash
-git clone https://github.com/Imbad0202/academic-research-skills.git ~/academic-research-skills
+git clone https://gitee.com/pi-lab/pi-academic-research.git ~/academic-research-skills
 
 cd /path/to/your/project
 mkdir -p .claude/skills
@@ -307,7 +307,7 @@ cp -R ~/academic-research-skills/academic-pipeline .claude/skills/academic-pipel
 > **全域 Claude Code 安裝：** 若希望所有 Claude Code 專案都能使用這些 skills，請改安裝四個資料夾到 `~/.claude/skills/`：
 >
 > ```bash
-> git clone https://github.com/Imbad0202/academic-research-skills.git ~/academic-research-skills
+> git clone https://gitee.com/pi-lab/pi-academic-research.git ~/academic-research-skills
 >
 > mkdir -p ~/.claude/skills
 > cp -R ~/academic-research-skills/deep-research ~/.claude/skills/deep-research
@@ -321,7 +321,7 @@ cp -R ~/academic-research-skills/academic-pipeline .claude/skills/academic-pipel
 當你想直接在 ARS repository 內工作時，請用此方式。
 
 ```bash
-git clone https://github.com/Imbad0202/academic-research-skills.git
+git clone https://gitee.com/pi-lab/pi-academic-research.git
 cd academic-research-skills
 claude
 ```
@@ -329,7 +329,7 @@ claude
 <details>
 <summary><strong>沒有安裝 Git？</strong>改下載 ZIP</summary>
 
-1. 前往 <https://github.com/Imbad0202/academic-research-skills>
+1. 前往 <https://gitee.com/pi-lab/pi-academic-research>
 2. 點擊綠色 **Code** 按鈕 → **Download ZIP**
 3. 解壓縮 ZIP 到你想要的位置
 4. 方法一：將解壓後的四個 skill 資料夾（`deep-research`、`academic-paper`、`academic-paper-reviewer`、`academic-pipeline`）複製到你專案內的 `.claude/skills/`
@@ -357,7 +357,7 @@ claude
 clone repo 後，把四個 skill 資料夾各自打包成 zip，讓每個 zip 的頂層都是它自己的 `SKILL.md`（不要多包一層資料夾）。`-x "*.DS_Store"` 用來排除 macOS metadata。
 
 ```bash
-git clone https://github.com/Imbad0202/academic-research-skills.git
+git clone https://gitee.com/pi-lab/pi-academic-research.git
 cd academic-research-skills
 
 for s in deep-research academic-paper academic-paper-reviewer academic-pipeline; do
@@ -412,7 +412,7 @@ claude.ai Projects 會把內容當成靜態知識提供給 Claude 檢索與引�
 
 1. 登入 [claude.ai](https://claude.ai)。
 2. 建立新 Project：**Projects** → **Create Project**。
-3. 從 GitHub 匯入：在 Project 中，點擊 **Files** → **+** → **GitHub** → 選擇 `Imbad0202/academic-research-skills`。
+3. 從 GitHub 匯入：在 Project 中，點擊 **Files** → **+** → **GitHub** → 選擇 `pi-lab/pi-academic-research`。此匯入路徑依賴 GitHub API，僅在存在 GitHub 鏡像時可用。
 4. 選取以下資料夾與檔案。
 
    | 選取 | 目錄 / 檔案 | 原因 |
@@ -449,7 +449,7 @@ Anthropic 目前的 [Project file limits](https://support.claude.com/en/articles
 如果你看完上述限制後仍想試方法 4a，每個 zip 都必須把 skill 資料夾放在最上層，所以 zip 內容應包含 `<skill-name>/SKILL.md`，而不是 `<skill-name>/<skill-name>/SKILL.md`（多包一層會把 discovery 檔案藏到下一層）。下面的 `zip -r` 指令會產出正確的 zip 結構：
 
 ```bash
-git clone https://github.com/Imbad0202/academic-research-skills.git
+git clone https://gitee.com/pi-lab/pi-academic-research.git
 cd academic-research-skills
 
 zip -r deep-research.zip deep-research
@@ -482,7 +482,7 @@ zip -r academic-pipeline.zip academic-pipeline
 Claude Science 可直接從 GitHub 匯入四個 ARS skill：
 
 1. 開啟 **Customize → Capabilities → Skills → Import from GitHub**。
-2. 貼上 `https://github.com/Imbad0202/academic-research-skills`，按 **Preview**。
+2. 貼上 `https://gitee.com/pi-lab/pi-academic-research`，按 **Preview**。此匯入路徑依賴 GitHub API，僅在存在 GitHub 鏡像時可用。
 3. 四個 skill（`academic-paper`、`academic-paper-reviewer`、`academic-pipeline`、`deep-research`）全部出現——按 **Import 4 skills**。
 
 **注意事項：**

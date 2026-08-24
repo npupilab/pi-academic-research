@@ -13,7 +13,7 @@ Only the latest release on the `main` branch receives security fixes.
 
 If you find a security issue (e.g. prompt injection, credential exposure, unintended data exfiltration through API calls), **do not open a public issue**.
 
-Instead, use GitHub's **private vulnerability reporting**:
+Instead, use GitHub's **private vulnerability reporting** (Gitee has no equivalent private channel, so this flow requires the GitHub mirror while it exists):
 
 1. Go to the [Security Advisories](https://github.com/Imbad0202/academic-research-skills/security/advisories) page.
 2. Click **"Report a vulnerability"**.
@@ -49,4 +49,4 @@ The following are in scope for security reports:
 The following are **out of scope**:
 
 - AI output quality issues (hallucinations, weak arguments) — these are research limitations, not security vulnerabilities
-- Feature requests or general bugs — use [Issues](https://github.com/Imbad0202/academic-research-skills/issues) instead
+- Feature requests or general bugs — use [Issues](https://gitee.com/pi-lab/pi-academic-research/issues) instead

@@ -161,7 +161,7 @@ fi
 if ! command -v curl >/dev/null 2>&1; then
   exit 0
 fi
-REMOTE_URL="${ARS_UPDATE_CHECK_REMOTE_URL:-https://raw.githubusercontent.com/Imbad0202/academic-research-skills/main/.claude-plugin/plugin.json}"
+REMOTE_URL="${ARS_UPDATE_CHECK_REMOTE_URL:-https://gitee.com/pi-lab/pi-academic-research/raw/main/.claude-plugin/plugin.json}"
 # Capture curl's exit status explicitly. A truncated/timed-out transfer can
 # still leave a `version` string in a partial body; treating a nonzero exit as
 # success would cache poisoned/partial data. `|| CURL_RC=$?` keeps `set -e`

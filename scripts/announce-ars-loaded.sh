@@ -69,12 +69,12 @@ case "${SOURCE}" in
       _UPD=$(bash "${CLAUDE_PLUGIN_ROOT}/scripts/ars_update_check.sh" 2>/dev/null || true)
       _UPDATE_RE='^UPDATE_AVAILABLE[[:space:]]([^[:space:]]+)[[:space:]]([^[:space:]]+)$'
       if [[ "${_UPD}" =~ ${_UPDATE_RE} ]]; then
-        UPDATE_LINE="ARS update available: v${BASH_REMATCH[2]} (installed: v${BASH_REMATCH[1]}). Run /plugin update academic-research-skills, or enable auto-update in /plugin -> Marketplaces.
+        UPDATE_LINE="ARS update available: v${BASH_REMATCH[2]} (installed: v${BASH_REMATCH[1]}). Run /plugin update pi-academic-research, or enable auto-update in /plugin -> Marketplaces.
 
 "
       fi
     fi
-    ANNOUNCE="${UPDATE_LINE}ARS (academic-research-skills) plugin loaded.
+    ANNOUNCE="${UPDATE_LINE}ARS (pi-academic-research) plugin loaded.
 
 Slash commands (16) — light modes pin sonnet in frontmatter; the three heavy modes inherit the session model (the v3.7.0 opus floor was retired in the 2026-06 harness pass):
   /ars-full              inherit Full pipeline (research → write → review → revise → finalize)

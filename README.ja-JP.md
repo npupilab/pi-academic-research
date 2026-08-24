@@ -1,6 +1,6 @@
 # Claude Code 向け Academic Research Skills
 
-[![Version](https://img.shields.io/badge/version-v3.21.0-blue)](https://github.com/Imbad0202/academic-research-skills/releases/tag/v3.21.0)
+[![Version](https://img.shields.io/badge/version-v3.21.0-blue)](https://gitee.com/pi-lab/pi-academic-research/releases/tag/v3.21.0)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20696614-blue)](https://doi.org/10.5281/zenodo.20696614)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc/4.0/)
 [![Sponsor](https://img.shields.io/badge/sponsor-Buy%20Me%20a%20Coffee-orange?logo=buy-me-a-coffee)](https://buymeacoffee.com/crucify020v)
@@ -12,8 +12,8 @@
 **30秒でインストール**（Claude Code CLI / VS Code / JetBrains、v3.7.0+）:
 
 ```text
-/plugin marketplace add Imbad0202/academic-research-skills
-/plugin install academic-research-skills
+/plugin marketplace add https://gitee.com/pi-lab/pi-academic-research.git
+/plugin install pi-academic-research
 ```
 
 その後、`/ars-plan` を試してソクラテス式対話で論文構成を整理するか、前提条件と従来のシンボリックリンク方式については [クイックインストール](#クイックインストール) を参照してください。
@@ -53,8 +53,8 @@ v3.3 は [**PaperOrchestra**](https://arxiv.org/abs/2604.05018)（Song, Song, Pf
 **プラグインインストール（v3.7.0+、推奨）:**
 
 ```text
-/plugin marketplace add Imbad0202/academic-research-skills
-/plugin install academic-research-skills
+/plugin marketplace add https://gitee.com/pi-lab/pi-academic-research.git
+/plugin install pi-academic-research
 ```
 
 **動作確認:** `/ars-plan` を実行して取り組んでいる論文について説明してください — ARS がソクラテス式対話を開始し、章構成をマップします。代わりに単発テストを行うには、`/ars-lit-review "your topic"` を試してください。
@@ -65,9 +65,9 @@ v3.3 は [**PaperOrchestra**](https://arxiv.org/abs/2604.05018)（Song, Song, Pf
 
 **👉 [docs/DATA_FLOWS.md](docs/DATA_FLOWS.md)** — どのデータがマシンの外に出るか（書誌 resolver、明示的な同意を要するオプションのクロスモデル呼び出し、更新チェック）、ローカルキャッシュの内容と保持期間、各経路の無効化方法。（英語）
 
-**Claude Science をお使いですか？** 4 つのスキルは直接インポートできます: **Skills → Import from GitHub** で `https://github.com/Imbad0202/academic-research-skills` を貼り付け、**Preview** → **Import 4 skills**（本リポジトリ v3.14.0+ が必要 — インポーターは marketplace manifest に明示されたスキルパスを読み取ります）。インポートはその時点のスナップショットです: ARS の更新後は再インポートしてください。インポートされたスキルは ARS の方法論（研究・執筆・査読プロトコル）を伝えます。Claude Code 固有の仕組み — slash commands、hooks、サブエージェントオーケストレーション — は移行されません。詳細は [docs/SETUP.md](docs/SETUP.md) の Method 5 を参照。
+**Claude Science をお使いですか？** 4 つのスキルは直接インポートできます: **Skills → Import from GitHub** で `https://gitee.com/pi-lab/pi-academic-research` を貼り付け、**Preview** → **Import 4 skills**（本リポジトリ v3.14.0+ が必要 — インポーターは marketplace manifest に明示されたスキルパスを読み取ります）。インポートはその時点のスナップショットです: ARS の更新後は再インポートしてください。インポートされたスキルは ARS の方法論（研究・執筆・査読プロトコル）を伝えます。Claude Code 固有の仕組み — slash commands、hooks、サブエージェントオーケストレーション — は移行されません。詳細は [docs/SETUP.md](docs/SETUP.md) の Method 5 を参照。このインポート経路は GitHub API に依存しており、GitHub ミラーが存在する場合にのみ利用可能です。
 
-**Pi を使用していますか？** `pi install git:github.com/Imbad0202/academic-research-skills` で、リポジトリ内のコミュニティ管理 wrapper をインストールできます。元の ARS コンテンツを正本として維持し、Pi 固有のオーケストレーションと hook の制限を明記しています。詳細は [`pi/README.md`](pi/README.md) を参照してください。
+**Pi を使用していますか？** `pi install git:gitee.com/pi-lab/pi-academic-research` で、リポジトリ内のコミュニティ管理 wrapper をインストールできます。元の ARS コンテンツを正本として維持し、Pi 固有のオーケストレーションと hook の制限を明記しています。詳細は [`pi/README.md`](pi/README.md) を参照してください。
 
 **Codex CLI を使用していますか?** 代わりに姉妹ディストリビューションをインストールしてください: [`Imbad0202/academic-research-skills-codex`](https://github.com/Imbad0202/academic-research-skills-codex) — 同じワークフローコンテンツ、`ars-*` エイリアスを持つ単一の `$academic-research-suite` スキルとしての Codex ネイティブパッケージング。
 
@@ -312,7 +312,7 @@ You: "status"
 **表示フォーマット:**
 ```
 Based on Academic Research Skills by Cheng-I Wu
-https://github.com/Imbad0202/academic-research-skills
+https://gitee.com/pi-lab/pi-academic-research
 ```
 
 ---
@@ -458,7 +458,7 @@ https://github.com/Imbad0202/academic-research-skills
 
 ### v3.7.0 (2026-05-05) — Claude Code プラグインパッケージング
 
-> プラグインパッケージングアップグレード: ARS は `/plugin marketplace add Imbad0202/academic-research-skills` + `/plugin install academic-research-skills` 経由で Claude Code CLI / VS Code / JetBrains 上に 1 行でインストール可能に。従来の `git clone + ~/.claude/skills/ へのシンボリックリンク` フローも引き続き動作 — 両トラックともファーストクラス。
+> プラグインパッケージングアップグレード: ARS は `/plugin marketplace add https://gitee.com/pi-lab/pi-academic-research.git` + `/plugin install pi-academic-research` 経由で Claude Code CLI / VS Code / JetBrains 上に 1 行でインストール可能に。従来の `git clone + ~/.claude/skills/ へのシンボリックリンク` フローも引き続き動作 — 両トラックともファーストクラス。
 
 - **プラグインマニフェスト + marketplace メタデータ**（Phase 1、PR #68）。`.claude-plugin/plugin.json` がスイートを宣言（`skills/` ディレクトリから相対シンボリックリンク経由で 4 スキルが自動検出）。`.claude-plugin/marketplace.json` がプラグインを登録し、単一の GitHub ホスト型エンドポイントが marketplace リストとプラグインソースの両方を提供。README + `README.zh-TW.md` + `docs/SETUP.md` がデュアルトラックインストール手順を保持。
 - **10 スラッシュコマンド**（`commands/ars-*.md`、Phase 2.1、PR #69）が `MODE_REGISTRY.md` エントリーを `/ars-<mode>` トリガーにマッピング。モデルルーティングは各コマンドの frontmatter にピン留め — `full` と `revision-coach` には `opus`（アーキテクチャ / レビュー解釈の深さ）、他の 8 には `sonnet`。プロジェクトポリシーに従い Haiku なし。

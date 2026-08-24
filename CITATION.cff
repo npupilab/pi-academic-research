@@ -11,8 +11,8 @@ type: software
 authors:
   - family-names: Wu
     given-names: Cheng-I
-repository-code: https://github.com/Imbad0202/academic-research-skills
-url: https://github.com/Imbad0202/academic-research-skills
+repository-code: https://gitee.com/pi-lab/pi-academic-research
+url: https://gitee.com/pi-lab/pi-academic-research
 abstract: >-
   A source-available academic research copilot framework for
   noncommercial scholarly use. A suite of Claude Code skills that

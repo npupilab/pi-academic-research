@@ -57,7 +57,7 @@ runtime graceful-degradation mechanisms is
 
 ## Notes
 
-1. Plugin installs namespace commands as `/academic-research-skills:ars-<mode>`; a bare
+1. Plugin installs namespace commands as `/pi-academic-research:ars-<mode>`; a bare
    `/ars-<mode>` alias also works on recent Claude Code versions — the exact minimum
    version and the older-version behavior are documented in SETUP Method 0 (#633).
 2. The write-scope guard needs a **real Python interpreter** and a `bash` to run its
